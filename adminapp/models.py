@@ -11,5 +11,6 @@ class useraccount(models.Model):
     email = models.EmailField(primary_key=True)
     pnumber = models.IntegerField()
     role = models.CharField(max_length=10, choices=ROLE_CHOICES)
+    password=models.CharField(max_length=120)
     def __str__(self):
         return self.fname

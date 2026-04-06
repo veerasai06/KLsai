@@ -3,77 +3,117 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <title>Admin App</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </head>
-<body><nav class="navbar navbar-expand-lg bg-body-tertiary">
+
+<body>
+
+<!-- ✅ NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
   <div class="container-fluid">
-    <img src="{% static 'images/logo.png' %}" alt="logo" width="4%" height="50px">
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+
+    <!-- Logo -->
+    <img src="{% static 'images/logo.png' %}" alt="logo" width="40px" height="40px" class="me-2">
+
+    <a class="navbar-brand" href="{% url 'adminapphomepage' %}">My Project</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+      <!-- Left Side -->
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="{% url 'adminapphomepage' %}">Home</a>
+          <a class="nav-link active" href="{% url 'adminapphomepage' %}">Home</a>
         </li>
+
+        <!-- Dropdown -->
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
             PFSD Concepts
           </a>
+
           <ul class="dropdown-menu">
+
             <li><a class="dropdown-item" href="{% url 'printer' %}">Printer</a></li>
-                        <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="{% url 'timetable' %}">Time Table</a></li>
-                        <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="{% url 'crudfunction' %}">CRUD Function</a></li>
-                        <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="{% url 'timezone1' %}">Time Zone</a></li>
-                                    <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="{% url 'addprofile' %}">Add Profile</a></li>
-                                    <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="{% url 'profilelist' %}">Profile List</a></li>
+            <li><a class="dropdown-item" href="{% url 'weather1' %}">Weather</a></li>
+
           </ul>
         </li>
       </ul>
+
+      <!-- Right Side -->
       <ul class="navbar-nav ms-auto">
-        {% if firstname %}
-          <li class="nav-item">
-            <span class="nav-link">Welcome, {{ firstname }}</span>
-          </li>
+
+        {% if request.session.user_name %}
+            <li class="nav-item">
+                <span class="nav-link text-white fw-bold">
+                    Welcome, {{ request.session.user_name }}
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <a class="btn btn-danger ms-2" href="{% url 'logout' %}">Logout</a>
+            </li>
+
         {% else %}
-        <li class="nav-item">
-          <a class="btn btn-success nav-link me-2" href="{% url 'signup' %}">SignUp</a>
-        </li>
-        <li class="nav-item">
-          <a class="btn btn-primary nav-link" href="#">Login</a>
-        </li>
-      {% endif %}
+            <li class="nav-item">
+                <a class="btn btn-success me-2" href="{% url 'signup' %}">Sign Up</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="btn btn-primary" href="{% url 'login' %}">Login</a>
+            </li>
+        {% endif %}
 
       </ul>
+
     </div>
   </div>
 </nav>
-{% block body %}
 
-{% endblock %}
-<footer id="sticky-footer" class="flex-shrink-0 py-sm-1">
-    <div class="container text-center">
-      <small>Copyright &copy; P Harsha Sai - K L University. All rights reserved</small>
-    </div>
-  </footer>
+<!-- ✅ BODY BLOCK -->
+<div class="container mt-4 mb-5">
+    {% block body %}
+    {% endblock %}
+</div>
+
+<!-- ✅ FOOTER -->
+<footer id="sticky-footer" class="text-center">
+    <small>Copyright &copy; R.Veera Sai - KL University. All rights reserved</small>
+</footer>
+
+<!-- ✅ STYLE -->
 <style>
-  #sticky-footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background-color: blue; /* Set the desired background color */
-  color: white; /* Set the desired text color */
-  padding: 10px; /* Adjust the padding as needed */
-  font-weight: bold;
-}
+  body {
+      padding-bottom: 60px; /* Prevent content overlap with footer */
+  }
 
+  #sticky-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #0d6efd;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+  }
 </style>
+
 </body>
 </html>
